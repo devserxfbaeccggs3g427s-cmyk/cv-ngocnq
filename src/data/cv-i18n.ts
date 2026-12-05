@@ -70,7 +70,7 @@ export const ui: Record<
       'Bật Chỉnh sửa CV để thay đổi nội dung ngay trên bản in trước khi lưu PDF.',
     printTip:
       'Mẹo: Trong hộp thoại in của trình duyệt, tắt mục “Headers and footers” / “Tiêu đề và chân trang” để bản PDF không kèm đường link URL.',
-    present: 'Hiện tại',
+    present: 'Nay',
     technologiesLabel: 'Công nghệ',
     languagesLabel: 'Ngôn ngữ',
     pageTitle: 'CV | Nguyễn Quang Ngọc',
@@ -177,7 +177,7 @@ export const spokenLanguagesI18n: Record<
 };
 
 // ---------------------------------------------------------------------------
-// Date formatter — Vietnamese keeps "MM-YYYY", English uses "Mon YYYY"
+// Date formatter — Vietnamese uses "MM/YYYY", English uses "Mon YYYY"
 // ---------------------------------------------------------------------------
 
 const EN_MONTH_ABBR = [
@@ -198,7 +198,7 @@ const EN_MONTH_ABBR = [
 export function formatMonthYearI18n(date: string, lang: Language): string {
   const [year, month] = date.split('-');
   if (lang === 'vi') {
-    return `${month}-${year}`;
+    return `${month}/${year}`;
   }
   const monthIdx = parseInt(month, 10) - 1;
   const monthLabel = EN_MONTH_ABBR[monthIdx] ?? month;
@@ -206,25 +206,30 @@ export function formatMonthYearI18n(date: string, lang: Language): string {
 }
 
 /**
- * Localize a project duration string of the form "MM-YYYY – MM-YYYY" or
- * "MM-YYYY – Nay". Each token is rewritten per language:
+ * Localize a project duration string of the form "MM/YYYY – MM/YYYY" or
+ * "MM/YYYY – Nay". Each token is rewritten per language:
  *   - "Nay" → "Present" in English
- *   - "MM-YYYY" → "Mon YYYY" in English (Vietnamese keeps "MM-YYYY")
+ *   - "MM/YYYY" → "Mon YYYY" in English (Vietnamese keeps "MM/YYYY")
  * If the input doesn't match the expected shape, it's returned untouched.
  */
 export function formatProjectDurationI18n(
   duration: string,
   lang: Language
 ): string {
-  const tokens = duration.split(/\s*[–—\-]\s*/);
+  const tokens = duration.split(/\s*[–—]\s*|\s+-\s+/);
   const localized = tokens.map((token) => {
     const trimmed = token.trim();
     if (!trimmed) return trimmed;
     if (trimmed === 'Nay' || trimmed === 'nay') {
       return lang === 'vi' ? 'Nay' : 'Present';
     }
-    if (/^\d{2}-\d{4}$/.test(trimmed)) {
-      return formatMonthYearI18n(trimmed, lang);
+    const match = /^(\d{2})[/-](\d{4})$/.exec(trimmed);
+    if (match) {
+      const [, month, year] = match;
+      if (lang === 'vi') return `${month}/${year}`;
+      const monthIdx = parseInt(month, 10) - 1;
+      const monthLabel = EN_MONTH_ABBR[monthIdx] ?? month;
+      return `${monthLabel} ${year}`;
     }
     return trimmed;
   });
@@ -258,7 +263,7 @@ export const profileI18n: Record<Language, LocalizedProfile> = {
     email: 'quangngoc201197@gmail.com',
     phone: '0346238899',
     location: 'Đa Phúc, Hà Nội, Việt Nam',
-    summary: `Lập trình viên Backend / Full-Stack với hơn 4 năm kinh nghiệm xây dựng hệ thống tài chính – ngân hàng, bảo hiểm và sản phẩm cho khách hàng Nhật Bản. Thế mạnh ở phát triển backend Java/Spring Boot theo kiến trúc Microservices và Event-Driven, tích hợp Core Banking, thiết kế API nghiệp vụ có độ tin cậy cao và tối ưu hiệu năng hệ thống xử lý dữ liệu lớn. Hiện đang phát triển nền tảng Sinh Lời Tự Động của Ngân hàng SHB cho cả khách hàng cá nhân (tính lãi sản phẩm tiết kiệm, chính sách lãi suất theo số dư bình quân, tái cấu trúc pipeline tính lãi) và khách hàng doanh nghiệp (tính lãi sản phẩm Chứng chỉ Tiền gửi, tổng hợp lãi dự trả tháng). Đã tham gia các nền tảng thực tế cho SHB, MBBank và Bảo Việt, bao gồm cổng thanh toán dịch vụ công, Mobile Banking Campuchia, cổng xử lý nợ, hệ thống định giá tài sản thế chấp và bảo hiểm trực tuyến.`,
+    summary: `Lập trình viên Backend / Full-Stack với 5 năm kinh nghiệm xây dựng hệ thống tài chính – ngân hàng, bảo hiểm và sản phẩm cho khách hàng Nhật Bản. Thế mạnh ở phát triển backend Java/Spring Boot theo kiến trúc Microservices và Event-Driven, tích hợp Core Banking, thiết kế API nghiệp vụ có độ tin cậy cao và tối ưu hiệu năng hệ thống xử lý dữ liệu lớn. Hiện đang phát triển sản phẩm Chứng chỉ Tiền gửi có kỳ hạn (CDST) của Ngân hàng SHB, tập trung vào backend microservices cho tính lãi và chi trả lãi. Đã tham gia các nền tảng thực tế cho SHB, MBBank và Bảo Việt, bao gồm Sinh Lời Tự Động, cổng thanh toán dịch vụ công, Mobile Banking Campuchia, cổng xử lý nợ, hệ thống định giá tài sản thế chấp và bảo hiểm trực tuyến.`,
   },
   en: {
     name: 'Nguyen Quang Ngoc',
@@ -266,7 +271,7 @@ export const profileI18n: Record<Language, LocalizedProfile> = {
     email: 'quangngoc201197@gmail.com',
     phone: '+84 346 238 899',
     location: 'Da Phuc, Hanoi, Vietnam',
-    summary: `Backend / Full-Stack Engineer with 4+ years of experience building systems for finance, banking, insurance and Japanese clients. Strong expertise in Java/Spring Boot backend development with Microservices and Event-Driven architecture, Core Banking integration, designing high-reliability business APIs, and optimizing the performance of large-data systems. Currently developing SHB Bank's Automated Wealth Management Platform for both individual customers (savings products with daily interest calculation, average-balance interest rate policies, restructured interest calculation pipeline) and corporate customers (Certificate of Deposit products with daily accrued interest and monthly prepaid interest aggregation). Has contributed to production platforms at SHB, MBBank and Bao Viet, including government payment gateways, Cambodia Mobile Banking, debt collection portals, collateral valuation systems and online insurance platforms.`,
+    summary: `Backend / Full-Stack Engineer with 5 years of experience building systems for finance, banking, insurance and Japanese clients. Strong expertise in Java/Spring Boot backend development with Microservices and Event-Driven architecture, Core Banking integration, designing high-reliability business APIs, and optimizing the performance of large-data systems. Currently developing SHB Bank's term deposit certificate (CDST) business, focused on microservices backend for interest calculation and payout. Has contributed to production platforms at SHB, MBBank and Bao Viet, including Automated Wealth Management, government payment gateways, Cambodia Mobile Banking, debt collection portals, collateral valuation systems and online insurance platforms.`,
   },
 };
 
@@ -291,23 +296,13 @@ export const experienceI18n: Record<Language, LocalizedExperience[]> = {
       company: 'ALPHAWAY TECHNOLOGY (Outsourced cho Ngân hàng SHB)',
       location: 'Hà Nội, Việt Nam',
       description:
-        'Lập trình viên Backend tham gia các nền tảng trọng điểm của Ngân hàng SHB gồm hệ thống Sinh Lời Tự Động cho cả khách hàng cá nhân và khách hàng doanh nghiệp, cổng thanh toán dịch vụ công, Mobile Banking tại Campuchia và cổng xử lý nợ. Trọng tâm công việc là phát triển backend Java/Spring Boot theo kiến trúc Microservices, tích hợp Core Banking, xử lý nghiệp vụ tài chính – ngân hàng có độ tin cậy cao và tối ưu hiệu năng hệ thống.',
+        'Lập trình viên Backend tham gia các nền tảng của Ngân hàng SHB gồm sản phẩm Chứng chỉ Tiền gửi có kỳ hạn (CDST), hệ thống Sinh Lời Tự Động cho cả khách hàng cá nhân và khách hàng doanh nghiệp, cổng thanh toán dịch vụ công, Mobile Banking tại Campuchia và cổng xử lý nợ. Trọng tâm công việc là phát triển backend Java/Spring Boot theo kiến trúc Microservices, tích hợp Core Banking, xử lý nghiệp vụ tài chính – ngân hàng có độ tin cậy cao và tối ưu hiệu năng hệ thống.',
       achievements: [
-        'Tham gia phát triển nền tảng Sinh Lời Tự Động của SHB áp dụng cho cả khách hàng cá nhân (sản phẩm tiết kiệm) và khách hàng doanh nghiệp (sản phẩm Chứng chỉ Tiền gửi CD); thiết kế hệ thống quản lý chính sách lãi suất theo số dư bình quân với quy trình tạo – phê duyệt – ban hành nhiều cấp, đảm bảo kiểm soát rủi ro và tính liên tục của nghiệp vụ',
-        'Tham gia tái cấu trúc pipeline tính lãi hàng ngày của nền tảng Sinh Lời giúp xử lý hiệu quả và ổn định hơn; thiết kế cơ chế chuyển đổi có thể quay lại phiên bản cũ bất kỳ lúc nào mà không cần cập nhật hệ thống',
-        'Tích hợp chính sách lãi suất theo số dư bình quân vào quy trình tính lãi tự động cho khách hàng cá nhân, giúp khách hàng nhận được mức lãi suất ưu đãi khi duy trì số dư tiết kiệm ổn định, đồng thời đảm bảo tính chính xác của lãi theo từng giai đoạn',
-        'Thiết kế và triển khai các luồng tính lãi cho khách hàng doanh nghiệp: tính lãi dự chi ngày (daily accrued interest) và tổng hợp lãi dự trả tháng (monthly prepaid interest) tự động chạy vào ngày đầu tháng',
-        'Thiết kế hai luồng KHCN và KHDN hoạt động cô lập hoàn toàn thông qua các kênh xử lý và vùng dữ liệu riêng biệt, đảm bảo mọi thay đổi hoặc sự cố ở một luồng không ảnh hưởng đến luồng còn lại',
-        'Xây dựng cơ chế giám sát và tự động xử lý lỗi cho hệ thống tính lãi, tự động thử lại các giao dịch tính toán bị lỗi và có API cho phép vận hành viên xử lý thủ công khi cần, đảm bảo hệ thống vận hành liên tục 24/7',
-        'Tích hợp cơ chế phối hợp xử lý phân tán với khóa tạm thời có thời hạn cho luồng doanh nghiệp, đảm bảo mỗi tác vụ chỉ được thực hiện bởi một tiến trình duy nhất; bổ sung cơ chế kiểm tra trùng lặp hai lớp và tự động thử lại cho các thông điệp lỗi',
-        'Viết kịch bản xử lý dữ liệu lịch sử giúp tính toán lại số dư bình quân cho toàn bộ khách hàng đang tham gia chương trình, đảm bảo triển khai go-live an toàn và chính xác',
-        'Viết tài liệu nghiệp vụ và tài liệu kỹ thuật chi tiết cho 7 hệ thống backend của nền tảng Sinh Lời, mô tả hơn 40 luồng xử lý bằng sơ đồ trực quan, phục vụ onboarding nhân sự mới và bàn giao giữa các đội phát triển',
-        'Phát triển cổng thanh toán dịch vụ công với luồng tạo giao dịch, sinh mã QR ngân hàng, truy vấn trạng thái, tra cứu biên lai, hoàn tiền, chi hộ và đối soát giao dịch',
-        'Thiết kế kiến trúc phân lớp service và use-case, tích hợp Core Banking, cổng Napas, hệ thống chữ ký số và cơ chế tự động thử lại các giao dịch lỗi',
-        'Phát triển ứng dụng Mobile Banking SHB cho thị trường Campuchia, gồm 3 dịch vụ backend: xác thực người dùng, quản lý tài khoản và chuyển tiền, hỗ trợ đa ngôn ngữ Anh – Việt – Khmer và xử lý đa tiền tệ USD/KHR',
-        'Tích hợp Core Banking Oracle qua stored procedures, xử lý xác thực OTP/SMS, quản lý phiên đăng nhập và danh sách người thụ hưởng',
-        'Xây dựng cổng xử lý nợ và thanh lý tài sản với quy trình phê duyệt nhiều cấp, API tra cứu tài sản công khai, dịch vụ lưu trữ file và phân hệ xuất báo cáo',
-        'Triển khai hệ thống giám sát và logging theo mã yêu cầu, áp dụng Docker/Kubernetes/GitLab CI cho triển khai tự động',
+        'Phát triển backend cho 5 dự án của SHB, đảm nhận từ phân tích nghiệp vụ, thiết kế API và tích hợp hệ thống đến kiểm thử và bàn giao',
+        'Tham gia thiết kế kiến trúc microservices, luồng xử lý bất đồng bộ và các cơ chế đảm bảo tính nhất quán dữ liệu cho nghiệp vụ chứng chỉ tiền gửi, thanh toán dịch vụ công và mobile banking',
+        'Chuẩn hóa chất lượng và bàn giao: viết unit test, logging/monitoring, xử lý lỗi và tài liệu backend; review code và đề xuất kiến trúc cho hệ thống tải cao',
+        'Góp phần đưa Sinh Lời Tự Động hoàn thành vào tháng 10/2026 và Cổng thanh toán Dịch vụ công go-live vào tháng 11/2026; hiện phụ trách backend sản phẩm CDST',
+        'Cải tiến hiệu năng xử lý cuối ngày: giảm khối lượng dữ liệu snapshot từ khoảng 500K xuống ~10K bản ghi/ngày, thời gian chạy EOD từ 5–10 phút còn dưới 1 phút',
       ],
     },
     {
@@ -364,23 +359,13 @@ export const experienceI18n: Record<Language, LocalizedExperience[]> = {
       company: 'ALPHAWAY TECHNOLOGY (Outsourced to SHB Bank)',
       location: 'Hanoi, Vietnam',
       description:
-        'Backend Engineer contributing to SHB Bank’s flagship platforms: the Automated Wealth Management system for both individual and corporate customers, the Government Payment Service, Mobile Banking in Cambodia, and the Debit Collection Portal. Day-to-day work focuses on Java/Spring Boot backend development following a Microservices architecture, Core Banking integration, building high-reliability financial APIs, and optimizing system performance.',
+        'Backend Engineer contributing to SHB Bank’s platforms: the term deposit certificate (CDST) product, the Automated Wealth Management system for both individual and corporate customers, the Government Payment Service, Mobile Banking in Cambodia, and the Debit Collection Portal. Day-to-day work focuses on Java/Spring Boot backend development following a Microservices architecture, Core Banking integration, building high-reliability financial APIs, and optimizing system performance.',
       achievements: [
-        'Contributed to SHB’s Automated Wealth Management Platform covering both individual customers (savings products) and corporate customers (Certificate of Deposit products); designed an average-balance interest rate policy system with a multi-level create – approve – publish workflow that ensures business continuity',
-        'Helped restructure the platform’s daily interest calculation pipeline for better efficiency and stability; designed a mechanism to roll back to any previous version at any time without a system upgrade',
-        'Integrated the average-balance interest rate policy into the automated interest calculation flow for individual customers, ensuring customers receive preferential rates when they maintain stable savings balances and that interest is accurate across stages',
-        'Designed and implemented interest calculation flows for corporate customers: daily accrued interest and monthly prepaid interest aggregation running automatically on the first day of each month',
-        'Architected the individual and corporate flows to operate in full isolation through separate processing channels and data zones, so any change or incident in one flow never affects the other',
-        'Built monitoring and auto-recovery for the interest calculation system: failed calculations are retried automatically and an API lets operators intervene manually when needed, ensuring 24/7 operation',
-        'Integrated a distributed coordination mechanism with time-bounded leases for the corporate flow so each task runs in a single process; added a two-layer duplicate check and automatic retry for failed messages',
-        'Wrote a historical data processing script to recalculate average balances for every customer enrolled in the program, ensuring a safe and accurate go-live',
-        'Authored business and technical docs for 7 backend systems of the Wealth Management platform, describing 40+ flows with visual diagrams to support onboarding and cross-team handover',
-        'Built the Government Payment Service with flows for transaction creation, bank QR generation, status query, receipt lookup, refund, pay-on-behalf and reconciliation',
-        'Designed a layered service/use-case architecture, integrated Core Banking, Napas gateway, digital signature service and auto-retry for failed transactions',
-        'Built SHB’s Mobile Banking backend for Cambodia with 3 services: identity, account management and fund transfer, supporting English – Vietnamese – Khmer i18n and multi-currency USD/KHR',
-        'Integrated Oracle Core Banking via stored procedures, handled OTP/SMS authentication, login sessions and beneficiary management',
-        'Built the Debit Collection Portal with multi-level approval workflows, public asset-lookup APIs, file storage services and reporting modules',
-        'Set up request-code-driven monitoring and logging, with Docker/Kubernetes/GitLab CI for automated deployments',
+        'Built the backend for 5 SHB projects, owning everything from business analysis, API design and system integration to testing and handover',
+        'Contributed to microservices architecture, asynchronous processing flows and data-consistency mechanisms for term deposit certificates, public-service payments and mobile banking',
+        'Standardized quality and handover: wrote unit tests, logging/monitoring, error handling and backend documentation; reviewed code and proposed architecture for high-load systems',
+        'Helped deliver Automated Wealth Management to completion in Oct 2026 and take the Government Payment Service live in Nov 2026; currently responsible for the CDST backend',
+        'Improved end-of-day processing performance: snapshot volume cut from ~500K to ~10K records per day, EOD runtime from 5–10 minutes to under 1 minute',
       ],
     },
     {
@@ -537,19 +522,18 @@ export interface LocalizedProject {
 export const projectsI18n: Record<Language, LocalizedProject[]> = {
   vi: [
     {
-      id: 'proj-8',
-      title: 'IBS - Nền tảng sinh lời tự động',
+      id: 'proj-9',
+      title: 'SHB CDST – Chứng chỉ Tiền gửi có kỳ hạn',
       role: 'Lập trình viên Backend',
       description:
-        'Hệ thống quản lý sản phẩm tiết kiệm và tính lãi tự động áp dụng cho cả khách hàng cá nhân và khách hàng doanh nghiệp của Ngân hàng SHB, gồm tính lãi hàng ngày, chính sách lãi suất, ưu đãi theo số dư bình quân và tổng hợp lãi dự trả tháng cho doanh nghiệp.',
+        'Hệ thống quản lý Chứng chỉ Tiền gửi có kỳ hạn của SHB: tra cứu khách hàng, tính lãi cuối ngày và chi trả lãi theo quy trình phê duyệt.',
       highlights: [
-        'Phát triển nền tảng Sinh Lời Tự Động cho cả khách hàng cá nhân (tính lãi sản phẩm tiết kiệm, ưu đãi lãi suất theo số dư bình quân) và khách hàng doanh nghiệp (tính lãi Chứng chỉ Tiền gửi, tổng hợp lãi dự trả tháng)',
-        'Tham gia tái cấu trúc pipeline tính lãi hàng ngày của nền tảng Sinh Lời giúp xử lý hiệu quả và ổn định hơn; thiết kế cơ chế chuyển đổi có thể quay lại phiên bản cũ bất kỳ lúc nào mà không cần cập nhật hệ thống',
-        'Xây dựng hệ thống quản lý chính sách lãi suất với quy trình tạo – phê duyệt – ban hành nhiều cấp, đảm bảo kiểm soát rủi ro và tính liên tục của nghiệp vụ',
-        'Xây dựng luồng tổng hợp lãi dự trả tháng tự động cho khách hàng doanh nghiệp, đảm bảo dữ liệu lãi tổng hợp luôn sẵn sàng cho nghiệp vụ chi trả',
-        'Tích hợp cơ chế giám sát và tự động xử lý lỗi cho hệ thống tính lãi, tự động thử lại các giao dịch tính toán bị lỗi và cung cấp công cụ cho phép vận hành viên xử lý thủ công khi cần, đảm bảo hệ thống vận hành liên tục 24/7',
-        'Viết kịch bản xử lý dữ liệu lịch sử giúp tính toán lại số dư bình quân cho toàn bộ khách hàng đang tham gia chương trình, đảm bảo triển khai go-live an toàn và chính xác',
-        'Viết tài liệu nghiệp vụ và tài liệu kỹ thuật chi tiết cho 7 hệ thống backend của nền tảng Sinh Lời, mô tả hơn 40 luồng xử lý bằng sơ đồ trực quan, phục vụ đào tạo nhân sự mới và bàn giao giữa các đội phát triển',
+        'Phát triển nghiệp vụ CDST trên kiến trúc 7 microservices Spring Boot',
+        'Hiện thực công thức lãi TCPH trong PL/SQL cho hai nhánh KHCN/MM, chống trùng bằng unique key và loại trừ lô đang chờ',
+        'Xây dựng quy trình chi trả lãi Maker/Checker, Finpost qua ESB với ref_no 16 ký tự và 4 lớp chống hạch toán trùng',
+        'Xây dựng API tra cứu khách hàng bằng PL/SQL (JOIN 4 bảng, phân trang, sắp xếp whitelist, tổng hợp giá trị đầu tư) và API chi tiết bằng JPA, unit test',
+        'Thiết kế luồng EOD tính lãi TCPH 9 bước với Kafka, Redis ownership lease + heartbeat, cờ chặn snapshot, chuyển ngày CAS và snapshot 4 bảng',
+        'Thay DLT bằng bảng CDST_KAFKA_ERROR_LOG, log 2 dòng/step với eodRunId và không log PII; hoàn thành 217 unit test cho EOD/consumer/order-service/management',
       ],
     },
     {
@@ -564,6 +548,22 @@ export const projectsI18n: Record<Language, LocalizedProject[]> = {
         'Tích hợp ESB/Core Banking/Napas/Ebank/Signature Service, xử lý JWT token cache, chữ ký dịch vụ và ký request/response',
         'Áp dụng Strategy + Template Method cho kênh chuyển tiền: SHB nội bộ, Napas và Citad/Kho bạc; hỗ trợ đảo giao dịch khi lỗi tích hợp',
         'Xây dựng cơ chế xử lý lại thông điệp Kafka lỗi, ghi log API bằng AOP, MDC correlation ID, che dữ liệu nhạy cảm và API kiểm tra sức khỏe Actuator',
+      ],
+    },
+    {
+      id: 'proj-8',
+      title: 'IBS - Nền tảng sinh lời tự động',
+      role: 'Lập trình viên Backend',
+      description:
+        'Hệ thống quản lý sản phẩm tiết kiệm và tính lãi tự động áp dụng cho cả khách hàng cá nhân và khách hàng doanh nghiệp của Ngân hàng SHB, gồm tính lãi hàng ngày, chính sách lãi suất, ưu đãi theo số dư bình quân và tổng hợp lãi dự trả tháng cho doanh nghiệp.',
+      highlights: [
+        'Phát triển nền tảng Sinh Lời Tự Động cho cả khách hàng cá nhân (tính lãi sản phẩm tiết kiệm, ưu đãi lãi suất theo số dư bình quân) và khách hàng doanh nghiệp (tính lãi Chứng chỉ Tiền gửi, tổng hợp lãi dự trả tháng)',
+        'Tham gia tái cấu trúc pipeline tính lãi hàng ngày của nền tảng Sinh Lời giúp xử lý hiệu quả và ổn định hơn',
+        'Xây dựng hệ thống quản lý chính sách lãi suất với quy trình tạo – phê duyệt – ban hành nhiều cấp, đảm bảo kiểm soát rủi ro và tính liên tục của nghiệp vụ',
+        'Xây dựng luồng tổng hợp lãi dự trả tháng tự động cho khách hàng doanh nghiệp, đảm bảo dữ liệu lãi tổng hợp luôn sẵn sàng cho nghiệp vụ chi trả',
+        'Tích hợp cơ chế giám sát và tự động xử lý lỗi cho hệ thống tính lãi, tự động thử lại các giao dịch tính toán bị lỗi và cung cấp công cụ cho phép vận hành viên xử lý thủ công khi cần, đảm bảo hệ thống vận hành liên tục 24/7',
+        'Viết kịch bản xử lý dữ liệu lịch sử giúp tính toán lại số dư bình quân cho toàn bộ khách hàng đang tham gia chương trình, đảm bảo triển khai go-live an toàn và chính xác',
+        'Viết tài liệu nghiệp vụ và tài liệu kỹ thuật chi tiết backend của nền tảng Sinh Lời, mô tả hơn 40 luồng xử lý bằng sơ đồ trực quan, phục vụ đào tạo nhân sự mới và bàn giao giữa các đội phát triển',
       ],
     },
     {
@@ -612,6 +612,35 @@ export const projectsI18n: Record<Language, LocalizedProject[]> = {
   ],
   en: [
     {
+      id: 'proj-9',
+      title: 'SHB CDST — Term Deposit Certificate',
+      role: 'Backend Engineer',
+      description:
+        'SHB’s term deposit certificate (CDST) management system: customer lookup, end-of-day interest calculation and interest payment with an approval workflow.',
+      highlights: [
+        'Built the CDST business on a 7-microservice Spring Boot architecture',
+        'Implemented the TCPH interest formula in PL/SQL for the retail/MM branches, with unique-key idempotency and pending-lot exclusion',
+        'Built the Maker/Checker interest payment workflow and ESB Finpost with a 16-character ref_no and 4-layer protection against duplicate postings',
+        'Built the customer lookup API in PL/SQL (4-table join, pagination, whitelist sort, investment totals) and a JPA detail API, with unit tests',
+        'Designed the 9-step TCPH EOD interest flow with Kafka, Redis ownership lease + heartbeat, snapshot block flag, CAS date switch and a 4-table snapshot',
+        'Replaced the DLT with a CDST_KAFKA_ERROR_LOG table, logging 2 lines per step with eodRunId and no PII; delivered 217 unit tests for EOD/consumer/order-service/management',
+      ],
+    },
+    {
+      id: 'proj-1',
+      title: 'GOV Payment Service — Government Services Payment Gateway',
+      role: 'Backend Engineer',
+      description:
+        'An intermediary payment gateway between the National Government Services Portal and SHB, handling transaction creation, QR, status query, refund, pay-on-behalf and reconciliation.',
+      highlights: [
+        'Implemented payment APIs per the TTTT (centralized payment) specification: transaction/QR creation, status check, receipt lookup, bank inquiry, refund, pay-on-behalf and reconciliation',
+        'Designed idempotency via request ID to prevent duplicate invoices; generated alias accounts via Oracle sequence with uniqueness constraints',
+        'Integrated ESB/Core Banking/Napas/Ebank/Signature services, handling JWT token cache, service signature and request/response signing',
+        'Applied Strategy + Template Method for transfer channels: SHB internal, Napas and Citad/State Treasury; supports reversing transactions when integration fails',
+        'Built Kafka error-message reprocessing, AOP-based API logging, MDC correlation IDs, sensitive-data masking and Actuator health endpoints',
+      ],
+    },
+    {
       id: 'proj-8',
       title: 'IBS — Automated Wealth Management Platform',
       role: 'Backend Engineer',
@@ -625,20 +654,6 @@ export const projectsI18n: Record<Language, LocalizedProject[]> = {
         'Built monitoring and auto-recovery for the interest calculation system: failed calculations are retried automatically and operators have manual-handling tools, ensuring 24/7 operation',
         'Wrote a historical data processing script to recalculate average balances for every enrolled customer, ensuring a safe and accurate go-live',
         'Authored detailed business and technical docs for 7 backend systems of the platform, describing 40+ flows with visual diagrams to support onboarding and cross-team handover',
-      ],
-    },
-    {
-      id: 'proj-1',
-      title: 'GOV Payment Service — Government Services Payment Gateway',
-      role: 'Backend Engineer',
-      description:
-        'An intermediary payment gateway between the National Government Services Portal and SHB, handling transaction creation, QR, status query, refund, pay-on-behalf and reconciliation.',
-      highlights: [
-        'Implemented payment APIs per TTTT specifications: transaction/QR creation, status check, receipt lookup, bank inquiry, refund, pay-on-behalf and reconciliation',
-        'Designed idempotency via request ID to prevent duplicate invoices; generated alias accounts via Oracle sequence with uniqueness constraints',
-        'Integrated ESB/Core Banking/Napas/Ebank/Signature services, handling JWT token cache, service signature and request/response signing',
-        'Applied Strategy + Template Method for transfer channels: SHB internal, Napas and Citad/State Treasury; supports reversing transactions when integration fails',
-        'Built Kafka error-message reprocessing, AOP-based API logging, MDC correlation IDs, sensitive-data masking and Actuator health endpoints',
       ],
     },
     {

@@ -145,45 +145,48 @@ export const projectCategories: string[] = [
  */
 export const projects: Project[] = [
   // ---------------------------------------------------------------------------
-  // FEATURED PROJECT 1 – IBS Wealth Management (Sinh Lời Tự Động – KHCN & KHDN)
+  // FEATURED PROJECT 1 – SHB CDST (Chứng chỉ Tiền gửi có kỳ hạn)
+  // Nghiệp vụ chứng chỉ tiền gửi theo lô của SHB.
   // ---------------------------------------------------------------------------
   {
-    id: 'proj-8',
-    slug: 'ibs-wealth-management-sinhloi',
-    title: 'IBS - Nền tảng sinh lời tự động',
+    id: 'proj-9',
+    slug: 'shb-cdst-term-deposit-certificate',
+    title: 'SHB CDST – Chứng chỉ Tiền gửi có kỳ hạn',
     description:
-      'Hệ thống quản lý sản phẩm tiết kiệm và tính lãi tự động áp dụng cho cả khách hàng cá nhân và khách hàng doanh nghiệp của Ngân hàng SHB, gồm tính lãi hàng ngày, chính sách lãi suất, ưu đãi theo số dư bình quân và tổng hợp lãi dự trả tháng cho doanh nghiệp.',
-    longDescription: 'Nền tảng Sinh Lời Tự Động là hệ thống quản lý sản phẩm tiết kiệm và tính lãi tự động của Ngân hàng TMCP Sài Gòn – Hà Nội (SHB), áp dụng cho cả khách hàng cá nhân (sản phẩm tiết kiệm có kỳ hạn) và khách hàng doanh nghiệp (sản phẩm Chứng chỉ Tiền gửi CD). Với khách hàng cá nhân, hệ thống tự động tính lãi hàng ngày cho hợp đồng tiết kiệm, quản lý chính sách lãi suất qua quy trình phê duyệt nhiều cấp và áp dụng ưu đãi lãi suất theo số dư bình quân cho khách hàng thân thiết. Với khách hàng doanh nghiệp, hệ thống bổ sung luồng tính lãi dự chi ngày (daily accrued interest) và luồng tổng hợp lãi dự trả tháng (monthly prepaid interest). Hai luồng khách hàng vận hành song song và cô lập hoàn toàn thông qua các kênh xử lý và vùng dữ liệu riêng biệt, đảm bảo mọi thay đổi hoặc sự cố ở một luồng không ảnh hưởng đến luồng còn lại. Trong dự án này, tôi đảm nhận vai trò kỹ sư backend chính: (1) Xây dựng hệ thống quản lý chính sách lãi suất với quy trình tạo – phê duyệt – ban hành nhiều cấp; (2) Tham gia tái cấu trúc toàn bộ pipeline tính lãi hàng ngày giúp xử lý hiệu quả và ổn định hơn, đồng thời thiết kế cơ chế chuyển đổi có thể quay lại phiên bản cũ bất kỳ lúc nào; (3) Tích hợp cơ chế phối hợp xử lý phân tán với khóa tạm thời có thời hạn và kiểm tra trùng lặp hai lớp, kèm hệ thống giám sát và tự động xử lý lỗi đảm bảo vận hành liên tục 24/7; (4) Viết bộ tài liệu nghiệp vụ và kỹ thuật cho 7 hệ thống backend với hơn 40 luồng xử lý được mô tả bằng sơ đồ trực quan, phục vụ đào tạo nhân sự mới và bàn giao giữa các đội phát triển.',
-    thumbnail: '/projects/ibs-wealth-thumb.jpg',
+      'Hệ thống quản lý Chứng chỉ Tiền gửi có kỳ hạn của SHB, gồm tra cứu khách hàng, tính lãi cuối ngày và chi trả lãi theo quy trình phê duyệt.',
+    longDescription: `CDST (Chứng chỉ Tiền gửi có kỳ hạn) là nghiệp vụ chứng chỉ tiền gửi theo lô của SHB. Hệ thống gồm 7 microservices quản lý vòng đời chứng chỉ: thông tin khách hàng, hợp đồng và lô chứng chỉ, tính lãi cuối ngày, chi trả lãi theo quy trình Maker/Checker và hạch toán qua ESB. Trong dự án này tôi phụ trách backend cho các nghiệp vụ chính: tra cứu khách hàng và thông tin đầu tư, tính lãi TCPH cuối ngày, chi trả lãi và điều chỉnh, cùng phần kiểm thử và tài liệu bàn giao.`,
+    thumbnail: '/projects/cdst-thumb.jpg',
     images: [],
     technologies: [
       'Java 17',
       'Spring Boot 3',
       'Spring Data JPA',
       'Oracle Database',
-      'PL/SQL',
-      'Stored Procedures',
+      'PL/SQL Packages',
+      'SimpleJdbcCall',
+      'REF CURSOR',
       'Apache Kafka',
-      'Quartz Scheduler',
       'Redis',
+      'Quartz Scheduler',
       'Microservices',
       'Event-Driven Architecture',
-      'Docker',
-      'Kubernetes',
-      'GitLab CI/CD',
+      'ESB Integration',
+      'JUnit 5',
+      'Mockito',
+      'Maven',
     ],
     category: 'Tài chính – Ngân hàng',
     role: 'Lập trình viên Backend',
-    duration: '07-2026 – Nay',
+    duration: '11/2026 – Nay',
     featured: true,
     highlights: [
-      'Phát triển nền tảng Sinh Lời Tự Động cho cả khách hàng cá nhân (tính lãi sản phẩm tiết kiệm, ưu đãi lãi suất theo số dư bình quân) và khách hàng doanh nghiệp (tính lãi Chứng chỉ Tiền gửi, tổng hợp lãi dự trả tháng)',
-      'Tham gia tái cấu trúc pipeline tính lãi hàng ngày của nền tảng Sinh Lời giúp xử lý hiệu quả và ổn định hơn; thiết kế cơ chế chuyển đổi có thể quay lại phiên bản cũ bất kỳ lúc nào mà không cần cập nhật hệ thống',
-      'Xây dựng hệ thống quản lý chính sách lãi suất với quy trình tạo – phê duyệt – ban hành nhiều cấp, đảm bảo kiểm soát rủi ro và tính liên tục của nghiệp vụ',
-      'Xây dựng luồng tổng hợp lãi dự trả tháng tự động cho khách hàng doanh nghiệp, đảm bảo dữ liệu lãi tổng hợp luôn sẵn sàng cho nghiệp vụ chi trả',
-      'Tích hợp cơ chế giám sát và tự động xử lý lỗi cho hệ thống tính lãi, tự động thử lại các giao dịch tính toán bị lỗi và cung cấp công cụ cho phép vận hành viên xử lý thủ công khi cần, đảm bảo hệ thống vận hành liên tục 24/7',
-      'Viết kịch bản xử lý dữ liệu lịch sử giúp tính toán lại số dư bình quân cho toàn bộ khách hàng đang tham gia chương trình, đảm bảo triển khai go-live an toàn và chính xác',
-      'Viết tài liệu nghiệp vụ và tài liệu kỹ thuật chi tiết cho 7 hệ thống backend của nền tảng Sinh Lời, mô tả hơn 40 luồng xử lý bằng sơ đồ trực quan, phục vụ đào tạo nhân sự mới và bàn giao giữa các đội phát triển',
+      'Phát triển backend nghiệp vụ Chứng chỉ Tiền gửi có kỳ hạn (CDST) trên hệ sinh thái 7 microservices Spring Boot',
+      'Xây dựng API tra cứu khách hàng bằng PL/SQL: JOIN 4 bảng, phân trang server-side, sắp xếp theo whitelist, tìm kiếm tiếng Việt không phân biệt dấu và tổng hợp giá trị đầu tư; API chi tiết bằng JPA với ánh xạ nhãn từ CDST_SYSTEM_PARAM',
+      'Thiết kế luồng EOD tính lãi TCPH 9 bước: Kafka listener, Redis ownership lease + heartbeat, cờ chặn snapshot, delay theo cấu hình (fail-closed), chuyển ngày CAS và snapshot 4 bảng',
+      'Hiện thực công thức lãi TCPH trong PL/SQL cho hai nhánh KHCN/MM, làm tròn HALF_UP, chống trùng lặp bằng unique key và loại trừ lô đang chờ mua/bán/MM',
+      'Xây dựng quy trình chi trả lãi Maker/Checker: submit/approve/return, upload và phê duyệt điều chỉnh, 3 trạng thái độc lập, công thức C = A − B',
+      'Tích hợp Finpost qua ESB với ref_no 16 ký tự sinh từ Oracle sequence và 4 lớp chống hạch toán trùng; xử lý timeout về PENDING kèm job recovery đối soát',
+      'Thay DLT bằng bảng CDST_KAFKA_ERROR_LOG, log 2 dòng/step với eodRunId (MDC) và không log PII; hoàn thành 271 unit test (54 API khách hàng + 217 EOD/consumer/order-service/management)',
     ],
   },
 
@@ -219,7 +222,7 @@ export const projects: Project[] = [
     ],
     category: 'Payment Gateway',
     role: 'Lập trình viên Backend',
-    duration: '05-2026 – Nay',
+    duration: '05/2026 – 11/2026',
     featured: true,
     highlights: [
       'Triển khai các API thanh toán theo đặc tả TTTT: tạo giao dịch/QR, kiểm tra trạng thái, tra cứu biên lai, vấn tin ngân hàng, hoàn tiền, chi hộ và đối soát',
@@ -227,6 +230,49 @@ export const projects: Project[] = [
       'Tích hợp ESB/Core Banking/Napas/Ebank/Signature Service, xử lý JWT token cache, chữ ký dịch vụ và ký request/response',
       'Áp dụng Strategy + Template Method cho kênh chuyển tiền: SHB nội bộ, Napas và Citad/Kho bạc; hỗ trợ đảo giao dịch khi lỗi tích hợp',
       'Xây dựng cơ chế xử lý lại thông điệp Kafka lỗi, ghi log API bằng AOP, MDC correlation ID, che dữ liệu nhạy cảm và API kiểm tra sức khỏe Actuator',
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // FEATURED PROJECT 3 – IBS Wealth Management (Sinh Lời Tự Động – KHCN & KHDN)
+  // ---------------------------------------------------------------------------
+  {
+    id: 'proj-8',
+    slug: 'ibs-wealth-management-sinhloi',
+    title: 'IBS - Nền tảng sinh lời tự động',
+    description:
+      'Hệ thống quản lý sản phẩm tiết kiệm và tính lãi tự động áp dụng cho cả khách hàng cá nhân và khách hàng doanh nghiệp của Ngân hàng SHB, gồm tính lãi hàng ngày, chính sách lãi suất, ưu đãi theo số dư bình quân và tổng hợp lãi dự trả tháng cho doanh nghiệp.',
+    longDescription: 'Nền tảng Sinh Lời Tự Động là hệ thống quản lý sản phẩm tiết kiệm và tính lãi tự động của Ngân hàng TMCP Sài Gòn – Hà Nội (SHB), áp dụng cho cả khách hàng cá nhân (sản phẩm tiết kiệm có kỳ hạn) và khách hàng doanh nghiệp (sản phẩm Chứng chỉ Tiền gửi CD). Với khách hàng cá nhân, hệ thống tự động tính lãi hàng ngày cho hợp đồng tiết kiệm, quản lý chính sách lãi suất qua quy trình phê duyệt nhiều cấp và áp dụng ưu đãi lãi suất theo số dư bình quân cho khách hàng thân thiết. Với khách hàng doanh nghiệp, hệ thống bổ sung luồng tính lãi dự chi ngày (daily accrued interest) và luồng tổng hợp lãi dự trả tháng (monthly prepaid interest). Hai luồng khách hàng vận hành song song và cô lập hoàn toàn thông qua các kênh xử lý và vùng dữ liệu riêng biệt, đảm bảo mọi thay đổi hoặc sự cố ở một luồng không ảnh hưởng đến luồng còn lại. Trong dự án này, tôi đảm nhận vai trò kỹ sư backend chính: (1) Xây dựng hệ thống quản lý chính sách lãi suất với quy trình tạo – phê duyệt – ban hành nhiều cấp; (2) Tham gia tái cấu trúc toàn bộ pipeline tính lãi hàng ngày giúp xử lý hiệu quả và ổn định hơn, đồng thời thiết kế cơ chế chuyển đổi có thể quay lại phiên bản cũ bất kỳ lúc nào; (3) Tích hợp cơ chế phối hợp xử lý phân tán với khóa tạm thời có thời hạn và kiểm tra trùng lặp hai lớp, kèm hệ thống giám sát và tự động xử lý lỗi đảm bảo vận hành liên tục 24/7; (4) Viết bộ tài liệu nghiệp vụ và kỹ thuật backend với hơn 40 luồng xử lý được mô tả bằng sơ đồ trực quan, phục vụ đào tạo nhân sự mới và bàn giao giữa các đội phát triển.',
+    thumbnail: '/projects/ibs-wealth-thumb.jpg',
+    images: [],
+    technologies: [
+      'Java 17',
+      'Spring Boot 3',
+      'Spring Data JPA',
+      'Oracle Database',
+      'PL/SQL',
+      'Stored Procedures',
+      'Apache Kafka',
+      'Quartz Scheduler',
+      'Redis',
+      'Microservices',
+      'Event-Driven Architecture',
+      'Docker',
+      'Kubernetes',
+      'GitLab CI/CD',
+    ],
+    category: 'Tài chính – Ngân hàng',
+    role: 'Lập trình viên Backend',
+    duration: '07/2026 – 10/2026',
+    featured: true,
+    highlights: [
+      'Phát triển nền tảng Sinh Lời Tự Động cho cả khách hàng cá nhân (tính lãi sản phẩm tiết kiệm, ưu đãi lãi suất theo số dư bình quân) và khách hàng doanh nghiệp (tính lãi Chứng chỉ Tiền gửi, tổng hợp lãi dự trả tháng)',
+      'Tham gia tái cấu trúc pipeline tính lãi hàng ngày của nền tảng Sinh Lời giúp xử lý hiệu quả và ổn định hơn; thiết kế cơ chế chuyển đổi có thể quay lại phiên bản cũ bất kỳ lúc nào mà không cần cập nhật hệ thống',
+      'Xây dựng hệ thống quản lý chính sách lãi suất với quy trình tạo – phê duyệt – ban hành nhiều cấp, đảm bảo kiểm soát rủi ro và tính liên tục của nghiệp vụ',
+      'Xây dựng luồng tổng hợp lãi dự trả tháng tự động cho khách hàng doanh nghiệp, đảm bảo dữ liệu lãi tổng hợp luôn sẵn sàng cho nghiệp vụ chi trả',
+      'Tích hợp cơ chế giám sát và tự động xử lý lỗi cho hệ thống tính lãi, tự động thử lại các giao dịch tính toán bị lỗi và cung cấp công cụ cho phép vận hành viên xử lý thủ công khi cần, đảm bảo hệ thống vận hành liên tục 24/7',
+      'Viết kịch bản xử lý dữ liệu lịch sử giúp tính toán lại số dư bình quân cho toàn bộ khách hàng đang tham gia chương trình, đảm bảo triển khai go-live an toàn và chính xác',
+      'Viết tài liệu nghiệp vụ và tài liệu kỹ thuật chi tiết backend của nền tảng Sinh Lời, mô tả hơn 40 luồng xử lý bằng sơ đồ trực quan, phục vụ đào tạo nhân sự mới và bàn giao giữa các đội phát triển',
     ],
   },
 
@@ -262,7 +308,7 @@ export const projects: Project[] = [
     ],
     category: 'Tài chính – Ngân hàng',
     role: 'Lập trình viên Backend',
-    duration: '01-2026 – 06-2026',
+    duration: '01/2026 – 06/2026',
     featured: true,
     highlights: [
       'Phát triển luồng xác thực/phiên/thiết bị với JWT, refresh token, Redis session, ràng buộc thiết bị, khóa đăng nhập và trusted-device OTP',
@@ -307,7 +353,7 @@ export const projects: Project[] = [
     ],
     category: 'Tài chính – Ngân hàng',
     role: 'Lập trình viên Backend',
-    duration: '11-2025 – 01-2026',
+    duration: '11/2025 – 01/2026',
     featured: true,
     highlights: [
       'Xây dựng Spring Cloud Gateway với xác thực JWT qua Keycloak, chính sách công khai/quản trị, giới hạn tần suất bằng Redis/Bucket4j và Resilience4j',
@@ -345,7 +391,7 @@ export const projects: Project[] = [
     ],
     category: 'Tài chính – Ngân hàng',
     role: 'Lập trình viên Full Stack',
-    duration: '05-2023 – 10-2025',
+    duration: '05/2023 – 10/2025',
     featured: false,
     highlights: [
       'Tham gia phát triển và vận hành hệ thống Microservices phục vụ quy trình tín dụng và thẩm định tài sản của ngân hàng, đáp ứng yêu cầu nghiệp vụ phức tạp với tiêu chuẩn cao về hiệu năng và bảo mật',
@@ -372,7 +418,7 @@ export const projects: Project[] = [
     technologies: ['Spring Boot', 'AOP', 'Hibernate', 'Oracle', 'Napas Gateway'],
     category: 'Bảo hiểm',
     role: 'Lập trình viên Backend',
-    duration: '11-2022 – 05-2023',
+    duration: '11/2022 – 05/2023',
     featured: false,
     highlights: [
       'Xây dựng API thanh toán hợp đồng bảo hiểm qua Napas Gateway',
@@ -396,7 +442,7 @@ export const projects: Project[] = [
     technologies: ['Spring Boot', 'MyBatis', 'PostgreSQL', 'JSP', 'JavaScript', 'jQuery'],
     category: 'Nhật Bản',
     role: 'Lập trình viên Full Stack',
-    duration: '03-2022 – 11-2022',
+    duration: '03/2022 – 11/2022',
     featured: false,
     highlights: [
       'Phát triển module đặt lịch khám, phân công bác sĩ và quản lý lịch hẹn',
@@ -419,7 +465,7 @@ export const projects: Project[] = [
     technologies: ['Spring Boot', 'Hibernate', 'Thymeleaf', 'MySQL'],
     category: 'Nhật Bản',
     role: 'Lập trình viên Full Stack',
-    duration: '11-2021 – 03-2022',
+    duration: '11/2021 – 03/2022',
     featured: false,
     highlights: [
       'Phát triển tính năng quản lý chỗ ngồi và đồng bộ nhân sự từ AMIS',

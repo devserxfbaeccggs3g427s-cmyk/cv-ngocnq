@@ -130,30 +130,13 @@ export const experience: Experience[] = [
     startDate: '2025-11',
     current: true,
     description:
-      'Lập trình viên Backend tham gia các nền tảng trọng điểm của Ngân hàng SHB gồm hệ thống Sinh Lời Tự Động cho cả khách hàng cá nhân và khách hàng doanh nghiệp, cổng thanh toán dịch vụ công, Mobile Banking tại Campuchia và cổng xử lý nợ. Trọng tâm công việc là phát triển backend Java/Spring Boot theo kiến trúc Microservices, tích hợp Core Banking, xử lý nghiệp vụ tài chính – ngân hàng có độ tin cậy cao và tối ưu hiệu năng hệ thống.',
+      'Lập trình viên Backend tham gia các nền tảng của Ngân hàng SHB gồm sản phẩm Chứng chỉ Tiền gửi có kỳ hạn (CDST), hệ thống Sinh Lời Tự Động cho cả khách hàng cá nhân và khách hàng doanh nghiệp, cổng thanh toán dịch vụ công, Mobile Banking tại Campuchia và cổng xử lý nợ. Trọng tâm công việc là phát triển backend Java/Spring Boot theo kiến trúc Microservices, tích hợp Core Banking, xử lý nghiệp vụ tài chính – ngân hàng có độ tin cậy cao và tối ưu hiệu năng hệ thống.',
     achievements: [
-      // ============================ Sinh Lời Tự Động – KHCN & KHDN (07/2026 – Nay) ============================
-      'Tham gia phát triển nền tảng Sinh Lời Tự Động của SHB áp dụng cho cả khách hàng cá nhân (sản phẩm tiết kiệm) và khách hàng doanh nghiệp (sản phẩm Chứng chỉ Tiền gửi CD); thiết kế hệ thống quản lý chính sách lãi suất theo số dư bình quân với quy trình tạo – phê duyệt – ban hành nhiều cấp, đảm bảo kiểm soát rủi ro và tính liên tục của nghiệp vụ',
-      'Tham gia tái cấu trúc pipeline tính lãi hàng ngày của nền tảng Sinh Lời giúp xử lý hiệu quả và ổn định hơn; thiết kế cơ chế chuyển đổi có thể quay lại phiên bản cũ bất kỳ lúc nào mà không cần cập nhật hệ thống',
-      'Tích hợp chính sách lãi suất theo số dư bình quân vào quy trình tính lãi tự động cho khách hàng cá nhân, giúp khách hàng nhận được mức lãi suất ưu đãi khi duy trì số dư tiết kiệm ổn định, đồng thời đảm bảo tính chính xác của lãi theo từng giai đoạn',
-      'Thiết kế và triển khai các luồng tính lãi cho khách hàng doanh nghiệp: tính lãi dự chi ngày (daily accrued interest) và tổng hợp lãi dự trả tháng (monthly prepaid interest) tự động chạy vào ngày đầu tháng',
-      'Thiết kế hai luồng KHCN và KHDN hoạt động cô lập hoàn toàn thông qua các kênh xử lý và vùng dữ liệu riêng biệt, đảm bảo mọi thay đổi hoặc sự cố ở một luồng không ảnh hưởng đến luồng còn lại',
-      'Xây dựng cơ chế giám sát và tự động xử lý lỗi cho hệ thống tính lãi, tự động thử lại các giao dịch tính toán bị lỗi và có API cho phép vận hành viên xử lý thủ công khi cần, đảm bảo hệ thống vận hành liên tục 24/7',
-      'Tích hợp cơ chế phối hợp xử lý phân tán với khóa tạm thời có thời hạn cho luồng doanh nghiệp, đảm bảo mỗi tác vụ chỉ được thực hiện bởi một tiến trình duy nhất; bổ sung cơ chế kiểm tra trùng lặp hai lớp và tự động thử lại cho các thông điệp lỗi',
-      'Viết kịch bản xử lý dữ liệu lịch sử giúp tính toán lại số dư bình quân cho toàn bộ khách hàng đang tham gia chương trình, đảm bảo triển khai go-live an toàn và chính xác',
-      'Viết tài liệu nghiệp vụ và tài liệu kỹ thuật chi tiết cho 7 hệ thống backend của nền tảng Sinh Lời, mô tả hơn 40 luồng xử lý bằng sơ đồ trực quan, phục vụ onboarding nhân sự mới và bàn giao giữa các đội phát triển',
-
-      // ============================ GOV Payment Service (05/2026 – Nay) ============================
-      'Phát triển cổng thanh toán dịch vụ công với luồng tạo giao dịch, sinh mã QR ngân hàng, truy vấn trạng thái, tra cứu biên lai, hoàn tiền, chi hộ và đối soát giao dịch',
-      'Thiết kế kiến trúc phân lớp service và use-case, tích hợp Core Banking, cổng Napas, hệ thống chữ ký số và cơ chế tự động thử lại các giao dịch lỗi',
-
-      // ============================ SHB SAHA Mobile Banking (01/2026 – 06/2026) ============================
-      'Phát triển ứng dụng Mobile Banking SHB cho thị trường Campuchia, gồm 3 dịch vụ backend: xác thực người dùng, quản lý tài khoản và chuyển tiền, hỗ trợ đa ngôn ngữ Anh – Việt – Khmer và xử lý đa tiền tệ USD/KHR',
-      'Tích hợp Core Banking Oracle qua stored procedures, xử lý xác thực OTP/SMS, quản lý phiên đăng nhập và danh sách người thụ hưởng',
-
-      // ============================ SHB Debit Collection Portal (11/2025 – 01/2026) ============================
-      'Xây dựng cổng xử lý nợ và thanh lý tài sản với quy trình phê duyệt nhiều cấp, API tra cứu tài sản công khai, dịch vụ lưu trữ file và phân hệ xuất báo cáo',
-      'Triển khai hệ thống giám sát và logging theo mã yêu cầu, áp dụng Docker/Kubernetes/GitLab CI cho triển khai tự động',
+      'Phát triển backend cho 5 dự án của SHB, đảm nhận từ phân tích nghiệp vụ, thiết kế API và tích hợp hệ thống đến kiểm thử và bàn giao',
+      'Tham gia thiết kế kiến trúc microservices, luồng xử lý bất đồng bộ và các cơ chế đảm bảo tính nhất quán dữ liệu cho nghiệp vụ chứng chỉ tiền gửi, thanh toán dịch vụ công và mobile banking',
+      'Góp phần đưa Sinh Lời Tự Động hoàn thành vào tháng 10/2026 và Cổng thanh toán Dịch vụ công go-live vào tháng 11/2026; hiện phụ trách backend sản phẩm CDST',
+      'Cải tiến hiệu năng xử lý cuối ngày: giảm khối lượng dữ liệu snapshot từ khoảng 500K xuống ~10K bản ghi/ngày, thời gian chạy EOD từ 5–10 phút còn dưới 1 phút',
+      'Chuẩn hóa chất lượng và bàn giao: viết unit test, logging/monitoring, cơ chế xử lý lỗi và tài liệu kỹ thuật – nghiệp vụ backend',
     ],
     technologies: [
       'Java 17',

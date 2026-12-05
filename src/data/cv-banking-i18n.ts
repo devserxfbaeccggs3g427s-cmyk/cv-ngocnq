@@ -70,7 +70,7 @@ export const ui: Record<
     idleHelp: 'Bật Chỉnh sửa CV để điều chỉnh nội dung trước khi lưu PDF.',
     printTip:
       'Mẹo: trong hộp thoại in, tắt "Headers and footers" / "Tiêu đề và chân trang" để PDF sạch.',
-    present: 'Hiện tại',
+    present: 'Nay',
     languagesLabel: 'Ngôn ngữ',
     languageLabel: 'Ngôn ngữ',
     profileBadge: 'Banking Domain',
@@ -124,7 +124,7 @@ const EN_MONTH_ABBR = [
 
 export function formatMonthYearI18n(date: string, lang: Language): string {
   const [year, month] = date.split('-');
-  if (lang === 'vi') return `${month}-${year}`;
+  if (lang === 'vi') return `${month}/${year}`;
   const monthIdx = parseInt(month, 10) - 1;
   const monthLabel = EN_MONTH_ABBR[monthIdx] ?? month;
   return `${monthLabel} ${year}`;
@@ -154,10 +154,11 @@ export const profileI18n: Record<Language, LocalizedProfile> = {
     phone: '0346 238 899',
     location: 'Hà Nội, Việt Nam',
     socialLink: 'fb.com/coding97',
-    lead: 'Lập trình viên Backend, gần 5 năm gắn với mảng Tài chính – Ngân hàng – Bảo hiểm.',
+    lead: 'Lập trình viên Backend, 5 năm gắn với mảng Tài chính – Ngân hàng – Bảo hiểm.',
     body: 'Đã cùng team thiết kế và đưa vào vận hành một số nền tảng chính cho SHB, MBBank và Bảo Việt, phục vụ cả khách hàng cá nhân lẫn doanh nghiệp theo đúng quy trình ngân hàng. Phần lớn công việc xoay quanh Microservices, kiến trúc hướng sự kiện (Event-Driven), tích hợp Core Banking và tối ưu hiệu năng cho hệ thống xử lý lượng lớn dữ liệu.',
     strengths: [
-      'Đã làm qua Sinh lời tự động (IBS), Cổng thanh toán dịch vụ công (Payment Gateway) và Mobile Banking Cambodia',
+      'Đã làm qua Sinh lời tự động (IBS), Chứng chỉ Tiền gửi có kỳ hạn (CDST), Cổng thanh toán dịch vụ công (Payment Gateway) và Mobile Banking Cambodia',
+      'Xây dựng EOD tính lãi TCPH và quy trình chi trả lãi Maker/Checker cho nghiệp vụ CDST',
       'Từng cải tiến pipeline tính lãi, giảm số bản ghi snapshot từ khoảng 500K xuống còn ~10K mỗi ngày',
       'Có dẫn dắt team nhỏ, đồng thời đề xuất hướng kiến trúc cho hệ thống tải cao',
       'Tư duy thực dụng: cân nhắc ưu – nhược điểm, dùng feature flag, có kế hoạch rollback',
@@ -170,10 +171,11 @@ export const profileI18n: Record<Language, LocalizedProfile> = {
     phone: '+84 346 238 899',
     location: 'Hanoi, Vietnam',
     socialLink: 'fb.com/coding97',
-    lead: 'Backend developer with close to 5 years working mainly in Finance, Banking and Insurance.',
+    lead: 'Backend developer with 5 years working mainly in Finance, Banking and Insurance.',
     body: 'Been part of teams that designed and rolled out some of the core platforms at SHB, MBBank and Bao Viet, serving both retail and corporate customers under standard banking operations. Most of the work is around Microservices, Event-Driven design, Core Banking integration and tuning performance for systems that handle large amounts of data.',
     strengths: [
-      'Hands-on with Automated Wealth Management (IBS), the Government Service Payment Gateway and eBanking',
+      'Hands-on with Automated Wealth Management (IBS), term deposit certificates (CDST), the Government Service Payment Gateway and eBanking',
+      'Built EOD TCPH interest calculation and the Maker/Checker interest payment workflow for the CDST business',
       'Helped refactor the daily interest pipeline, cutting snapshot rows from about 500K to ~10K per day',
       'Have led small teams and proposed architecture for high-load systems',
       'Pragmatic by default — trade-off analysis, feature flags, rollback plans, canary rollouts',
@@ -210,15 +212,14 @@ export const experienceI18n: Record<Language, LocalizedExperience[]> = {
       startDate: '2025-11',
       current: true,
       badge: 'Banking Core',
-      intro: 'Tham gia 4 dự án lớn của SHB: Sinh Lời Tự Động (cá nhân + doanh nghiệp), Cổng Thanh toán Dịch vụ Công, Mobile Banking Cambodia và Cổng Thanh lý tài sản.',
+      intro: 'Tham gia 5 dự án lớn của SHB: Sinh Lời Tự Động (quản lý tiết kiệm và tính lãi tự động cho cá nhân + doanh nghiệp), Chứng chỉ Tiền gửi có kỳ hạn (CDST – chứng chỉ tiền gửi theo lô), Cổng Thanh toán Dịch vụ Công, Mobile Banking Cambodia và Cổng Thanh lý tài sản.',
       achievements: [
-        'Cùng team refactor pipeline tính lãi hàng ngày từ theo seri sang theo hợp đồng — số bản ghi snapshot giảm từ khoảng 500K xuống ~10K mỗi ngày, thời gian chạy EOD từ 5–10 phút còn dưới 1 phút (số liệu lấy từ log vận hành).',
-        'Đưa ra và áp dụng công thức giá bán dạng đóng cho khách hàng doanh nghiệp — bớt sai số làm tròn cộng dồn qua nhiều kỳ, số liệu dài hạn ổn định hơn.',
-        'Thiết kế kiến trúc tách 6 lớp (topic / consumer group / DB table / Redis flag / stored procedure / listener) cho hai luồng KHCN và KHDN — lỗi một luồng không lan sang luồng kia, có sẵn cơ chế khôi phục.',
-        'Thiết kế hệ thống tính lãi gần thời gian thực với chống trùng lặp 2 lớp, khóa phân tán qua Redis, có retry và DLT — chạy liên tục ổn định hơn.',
-        'Làm cổng thanh toán dịch vụ công gồm 7 API nghiệp vụ, tích hợp Napas, Citad, KBNN; cổng này đang xử lý lượng lớn giao dịch mỗi ngày.',
-        'Phát triển 3 service backend cho Mobile Banking SHB Campuchia — hỗ trợ đa ngôn ngữ (Anh – Việt – Khmer) và đa tiền tệ (USD/KHR).',
-        'Viết tài liệu cho 7 hệ thống backend và hơn 40 luồng nghiệp vụ (kèm Mermaid sequence diagram) để team mới onboard nhanh và chuyển giao giữa các team.',
+        'Phát triển backend cho 5 dự án của SHB, đảm nhận từ phân tích nghiệp vụ, thiết kế API và tích hợp hệ thống đến kiểm thử và bàn giao.',
+        'Tham gia thiết kế kiến trúc microservices, luồng xử lý bất đồng bộ và các cơ chế đảm bảo tính nhất quán dữ liệu cho nghiệp vụ chứng chỉ tiền gửi, thanh toán dịch vụ công và mobile banking.',
+        'Góp phần đưa Sinh Lời Tự Động hoàn thành vào tháng 10/2026 và Cổng thanh toán Dịch vụ công go-live vào tháng 11/2026; hiện phụ trách backend sản phẩm CDST.',
+        'Cải tiến hiệu năng xử lý cuối ngày: giảm khối lượng dữ liệu snapshot từ khoảng 500K xuống ~10K bản ghi/ngày, thời gian chạy EOD từ 5–10 phút còn dưới 1 phút (số liệu từ log vận hành).',
+        'Chuẩn hóa chất lượng và bàn giao: viết unit test, logging/monitoring, cơ chế xử lý lỗi và tài liệu kỹ thuật – nghiệp vụ backend, hơn 40 luồng nghiệp vụ.',
+        'Dẫn dắt nhóm nhỏ 3–5 người: phân việc, ước lượng, review code; chủ động đề xuất phương án kiến trúc cho hệ thống tải cao.',
       ],
     },
     {
@@ -285,15 +286,14 @@ export const experienceI18n: Record<Language, LocalizedExperience[]> = {
       startDate: '2025-11',
       current: true,
       badge: 'Banking Core',
-      intro: 'Working on 4 major projects at SHB: Automated Wealth Management (Retail + Corporate), the Government Payment Gateway, Cambodia Mobile Banking and the Debt Collection Portal.',
+      intro: 'Working on 5 major projects at SHB: Automated Wealth Management (savings and automated interest calculation for retail + corporate), term deposit certificates (CDST – lot-based certificates of deposit), the Government Payment Gateway, Cambodia Mobile Banking and the Debt Collection Portal.',
       achievements: [
-        'Helped refactor the daily interest pipeline from per-seri to per-contract — snapshot rows dropped from about 500K to ~10K per day, EOD run time from 5–10 minutes down to under 1 minute (numbers from production logs).',
-        'Came up with and rolled out a closed-form sell-price formula for corporate customers, cutting cumulative rounding error across periods and keeping long-term numbers consistent.',
-        'Designed a 6-layer isolation architecture (topic / consumer group / DB table / Redis flag / stored procedure / listener) for Retail vs Corporate flows — incidents in one flow don\'t bleed into the other, with a safe rollback path.',
-        'Designed the real-time interest system with 2-layer idempotency, Redis-based distributed lock, retry and a Dead Letter Queue — built to run continuously without breaking.',
-        'Built the Government Payment Gateway with 7 business APIs, integrated Napas, Citad and KBNN; the gateway handles a large daily transaction volume.',
-        'Developed 3 backend services for SHB Cambodia Mobile Banking — multi-language (English – Vietnamese – Khmer) and multi-currency (USD/KHR).',
-        'Wrote docs for 7 backend systems and more than 40 business flows (with Mermaid sequence diagrams), used for onboarding and cross-team handover.',
+        'Built the backend for 5 SHB platforms, owning business analysis, API design, system integration, testing and handover.',
+        'Contributed to microservices architecture, asynchronous processing and data-consistency mechanisms for savings, term deposit certificates, public-service payments and mobile banking.',
+        'Helped deliver Automated Wealth Management to completion in Oct 2026 and take the Government Payment Service live in Nov 2026; currently responsible for the CDST backend.',
+        'Improved end-of-day performance: snapshot volume cut from ~500K to ~10K records per day, EOD runtime from 5–10 minutes to under 1 minute (numbers from production logs).',
+        'Standardized quality and handover: unit tests, logging/monitoring, error handling and technical/business backend documentation for 40+ business flows.',
+        'Led a small team of 3–5: task breakdown, estimation and code review; proactively proposed architecture for high-load systems.',
       ],
     },
     {
@@ -377,7 +377,7 @@ export const skillsI18n: Record<Language, LocalizedSkillBlock[]> = {
     {
       icon: '💼',
       title: 'Kinh nghiệm ngân hàng',
-      body: 'Core Banking (Oracle, PL/SQL, Intellect); các sản phẩm chứng chỉ tiền gửi (CD), tiết kiệm, tín dụng, thanh toán; tiêu chuẩn an toàn dữ liệu tài chính; tích hợp với Napas, KBNN, VietQR; chạy EOD, chốt số liệu và đối soát cuối ngày.',
+      body: 'Core Banking (Oracle, PL/SQL, Intellect); sản phẩm chứng chỉ tiền gửi có kỳ hạn (CDST), tiết kiệm, tín dụng, thanh toán; tiêu chuẩn an toàn dữ liệu tài chính; tích hợp với Napas, KBNN, VietQR; chạy EOD, chốt số liệu và đối soát cuối ngày.',
     },
     {
       icon: '🏗️',
@@ -409,7 +409,7 @@ export const skillsI18n: Record<Language, LocalizedSkillBlock[]> = {
     {
       icon: '💼',
       title: 'Banking Experience',
-      body: 'Core Banking (Oracle, PL/SQL, Intellect); Certificate of Deposit (CD), savings, credit and payment products; financial data safety standards; Napas, KBNN, VietQR integrations; End-of-Day runs, snapshot and reconciliation.',
+      body: 'Core Banking (Oracle, PL/SQL, Intellect); term deposit certificates (CDST), savings, credit and payment products; financial data safety standards; Napas, KBNN, VietQR integrations; End-of-Day runs, snapshot and reconciliation.',
     },
     {
       icon: '🏗️',

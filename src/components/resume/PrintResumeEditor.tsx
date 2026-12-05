@@ -139,7 +139,7 @@ export function PrintResumeEditor({
     indexInList: number
   ) => {
     const shared = dateExperience[indexInList];
-    const achievementCount = shared.id === 'exp-0' ? 5 : 3;
+    const achievementCount = shared.id === 'exp-0' ? 3 : 3;
     const startLabel = formatMonthYearI18n(shared.startDate, language);
     const endLabel = shared.current
       ? t.present
@@ -157,7 +157,7 @@ export function PrintResumeEditor({
             </p>
           </div>
           <p className="whitespace-nowrap text-[13px] font-bold leading-tight text-slate-700">
-            {startLabel} - {endLabel}
+            {startLabel} – {endLabel}
           </p>
         </div>
         <p className="mt-1 text-[13px] leading-[1.45] text-slate-700">

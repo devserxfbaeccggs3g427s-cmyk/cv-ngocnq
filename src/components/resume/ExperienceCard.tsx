@@ -19,8 +19,8 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
       <div className="mb-5 flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <div className="eyebrow mb-2">
-            {formatMonthYear(experience.startDate)} —{' '}
-            {experience.current ? 'Hiện tại' : formatMonthYear(experience.endDate!)}
+            {formatMonthYear(experience.startDate)} –{' '}
+            {experience.current ? 'Nay' : formatMonthYear(experience.endDate!)}
           </div>
           <h3 className="font-serif text-2xl font-normal leading-tight text-[var(--fg)]">
             {experience.title}
